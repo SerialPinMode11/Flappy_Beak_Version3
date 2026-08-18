@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Flappy Beak by JM Casabar Mini Farm offers farm-raised Pekin duck products, specialty fruit wines, and incubation services in Oriental Mindoro.">
+    <meta name="theme-color" content="#173d2c">
+    <title>Flappy Beak | JM Casabar Mini Farm</title>
+    <link rel="icon" href="/images/fav-icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest: #173d2c;
+            --forest-deep: #0d281d;
+            --leaf: #52745d;
+            --cream: #f7f1e4;
+            --paper: #fffdf7;
+            --gold: #c6a34b;
+            --ink: #26332c;
+            --muted: #6f786f;
+            --line: rgba(23, 61, 44, 0.16);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--paper);
+            font-family: "Work Sans", sans-serif;
+            line-height: 1.6;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E");
+        }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+        button { font: inherit; }
+
+        .shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 18px;
+            color: var(--gold);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+        h1, h2, h3 { font-family: "Cormorant Garamond", serif; line-height: 0.98; margin-top: 0; }
+        h2 { color: var(--forest); font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 600; letter-spacing: -0.04em; }
+
+        .site-header {
+            position: absolute;
+            inset: 0 0 auto;
+            z-index: 10;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.16);
+        }
+        .nav { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+        .brand { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; }
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.92);
+            padding: 4px;
+        }
+        .brand-copy { display: grid; line-height: 1; }
+        .brand-copy strong { font-family: "Cormorant Garamond", serif; font-size: 1.55rem; letter-spacing: 0.02em; }
+        .brand-copy small { margin-top: 5px; font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.72; }
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-links a { position: relative; font-size: 0.82rem; font-weight: 500; text-decoration: none; }
+        .nav-links a:not(.nav-cta)::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 100%;
+            bottom: -8px;
+            height: 1px;
+            background: var(--gold);
+            transition: right 180ms ease;
+        }
+        .nav-links a:hover::after, .nav-links a:focus-visible::after { right: 0; }
+        .nav-cta { border: 1px solid rgba(255,255,255,0.5); padding: 10px 17px; border-radius: 999px; }
+        .nav-cta:hover { background: white; color: var(--forest); }
+        .menu-toggle { display: none; color: white; background: none; border: 0; padding: 8px; cursor: pointer; }
+
+        .hero {
+            position: relative;
+            min-height: 760px;
+            display: grid;
+            align-items: end;
+            overflow: hidden;
+            color: white;
+            background: var(--forest-deep);
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(9, 35, 24, 0.94) 0%, rgba(10, 35, 25, 0.73) 43%, rgba(10, 30, 22, 0.25) 75%),
+                linear-gradient(0deg, rgba(9, 28, 20, 0.86), transparent 48%),
+                url("/images/Female_Pekin_Duck.jpg") center 35% / cover;
+            transform: scale(1.035);
+            animation: settle 1.4s cubic-bezier(.2,.7,.2,1) forwards;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            right: -140px;
+            top: 120px;
+            border: 1px solid rgba(226, 201, 133, 0.34);
+            border-radius: 50%;
+            box-shadow: 0 0 0 60px rgba(226, 201, 133, 0.045), 0 0 0 122px rgba(226, 201, 133, 0.025);
+        }
+        @keyframes settle { from { opacity: 0.4; transform: scale(1.12); } to { opacity: 1; transform: scale(1.035); } }
+        .hero-content { position: relative; z-index: 2; padding: 190px 0 90px; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 760px) 1fr; gap: 50px; align-items: end; }
+        .hero h1 { max-width: 730px; margin-bottom: 28px; font-size: clamp(4.2rem, 9vw, 8rem); font-weight: 600; letter-spacing: -0.055em; }
+        .hero h1 em { display: block; color: #e6cb86; font-weight: 500; }
+        .hero-lead { max-width: 580px; margin: 0; color: rgba(255,255,255,0.78); font-size: clamp(1rem, 1.5vw, 1.17rem); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 52px;
+            padding: 0 23px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+        }
+        .button:hover { transform: translateY(-2px); }
+        .button-primary { background: var(--gold); color: var(--forest-deep); }
+        .button-primary:hover { background: #ddc273; }
+        .button-ghost { border-color: rgba(255,255,255,0.42); color: white; }
+        .button-ghost:hover { background: white; color: var(--forest-deep); }
+        .hero-note { justify-self: end; max-width: 240px; padding-left: 22px; border-left: 1px solid rgba(255,255,255,0.27); color: rgba(255,255,255,0.67); font-size: 0.78rem; }
+        .hero-note strong { display: block; margin-bottom: 8px; color: white; font-family: "Cormorant Garamond", serif; font-size: 1.35rem; font-weight: 600; }
+
+        .marquee { overflow: hidden; border-bottom: 1px solid var(--line); background: var(--cream); }
+        .marquee-track { display: flex; width: max-content; animation: drift 28s linear infinite; }
+        .marquee span { display: flex; align-items: center; gap: 34px; padding: 18px 17px; color: var(--forest); font-size: 0.71rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+        .marquee span::after { content: "◆"; color: var(--gold); font-size: 0.55rem; }
+        @keyframes drift { to { transform: translateX(-50%); } }
+
+        .story { padding: 130px 0; overflow: hidden; }
+        .story-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: clamp(60px, 10vw, 140px); align-items: center; }
+        .story-visual { position: relative; min-height: 590px; }
+        .story-visual::before {
+            content: "";
+            position: absolute;
+            width: 72%;
+            height: 78%;
+            left: -10%;
+            bottom: 0;
+            background: var(--cream);
+            border-radius: 48% 48% 12px 12px;
+        }
+        .story-main { position: absolute; inset: 0 10% 13% 8%; width: 82%; height: 87%; object-fit: cover; border-radius: 50% 50% 12px 12px; }
+        .story-detail { position: absolute; width: 42%; right: -5%; bottom: 0; border: 9px solid var(--paper); border-radius: 50% 50% 8px 8px; box-shadow: 0 22px 45px rgba(13,40,29,0.18); }
+        .story-copy p { max-width: 580px; color: var(--muted); }
+        .story-copy .intro { color: var(--ink); font-family: "Cormorant Garamond", serif; font-size: 1.65rem; line-height: 1.35; }
+        .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 42px; padding-top: 30px; border-top: 1px solid var(--line); }
+        .fact strong { display: block; color: var(--forest); font-family: "Cormorant Garamond", serif; font-size: 2rem; line-height: 1; }
+        .fact span { display: block; margin-top: 8px; color: var(--muted); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+        .offerings { padding: 120px 0; color: white; background: var(--forest-deep); }
+        .offerings-head { display: grid; grid-template-columns: 1fr 0.7fr; gap: 70px; align-items: end; margin-bottom: 68px; }
+        .offerings h2 { margin-bottom: 0; color: white; }
+        .offerings-head p { color: rgba(255,255,255,0.63); }
+        .offer-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; grid-template-rows: repeat(2, 285px); gap: 18px; }
+        .offer-card { position: relative; overflow: hidden; border-radius: 8px; isolation: isolate; }
+        .offer-card:first-child { grid-row: 1 / 3; }
+        .offer-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 550ms cubic-bezier(.2,.7,.2,1); }
+        .offer-card::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(8,27,19,0.94), rgba(8,27,19,0.03) 70%); }
+        .offer-card:hover img { transform: scale(1.045); }
+        .offer-copy { position: absolute; inset: auto 0 0; z-index: 2; padding: 30px; }
+        .offer-copy span { color: var(--gold); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+        .offer-copy h3 { margin: 8px 0 6px; color: white; font-size: clamp(2rem, 4vw, 3.15rem); font-weight: 600; }
+        .offer-copy p { max-width: 470px; margin: 0; color: rgba(255,255,255,0.68); font-size: 0.83rem; }
+
+        .contact { position: relative; padding: 125px 0; overflow: hidden; background: var(--cream); }
+        .contact::before { content: "FB"; position: absolute; right: -25px; bottom: -115px; color: rgba(23,61,44,0.045); font-family: "Cormorant Garamond", serif; font-size: 28rem; font-weight: 700; line-height: 1; }
+        .contact-grid { position: relative; display: grid; grid-template-columns: 1fr 0.8fr; gap: 90px; align-items: center; }
+        .contact h2 { margin-bottom: 24px; }
+        .contact-copy > p { max-width: 610px; color: var(--muted); }
+        .contact-panel { padding: 38px; color: white; background: var(--forest); border-radius: 52% 52% 10px 10px; box-shadow: 0 28px 70px rgba(13,40,29,0.2); }
+        .contact-item { padding: 18px 4px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+        .contact-item:last-child { border-bottom: 0; }
+        .contact-item span { display: block; color: var(--gold); font-size: 0.63rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; }
+        .contact-item a, .contact-item p { display: inline-block; margin: 5px 0 0; color: white; font-family: "Cormorant Garamond", serif; font-size: 1.35rem; line-height: 1.25; text-decoration: none; }
+        .contact-item a:hover { color: #ead38f; }
+
+        footer { padding: 32px 0; color: rgba(255,255,255,0.65); background: #091e16; font-size: 0.72rem; }
+        .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        footer a { color: white; text-decoration: none; }
+
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease, transform 700ms ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 860px) {
+            .shell { width: min(100% - 28px, 680px); }
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 86px;
+                left: 14px;
+                right: 14px;
+                display: none;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 0;
+                padding: 14px;
+                color: var(--forest-deep);
+                background: rgba(255,253,247,0.98);
+                border-radius: 8px;
+                box-shadow: 0 18px 50px rgba(8,27,19,0.25);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 12px; }
+            .nav-cta { border-color: var(--line); text-align: center; }
+            .hero { min-height: 720px; }
+            .hero-grid, .story-grid, .offerings-head, .contact-grid { grid-template-columns: 1fr; }
+            .hero-content { padding-bottom: 62px; }
+            .hero-note { justify-self: start; margin-top: 24px; }
+            .story { padding: 90px 0; }
+            .story-grid { gap: 65px; }
+            .story-visual { min-height: 500px; }
+            .offerings { padding: 90px 0; }
+            .offerings-head { gap: 8px; }
+            .offer-grid { grid-template-columns: 1fr; grid-template-rows: 480px 300px 300px; }
+            .offer-card:first-child { grid-row: auto; }
+            .contact { padding: 90px 0; }
+            .contact-grid { gap: 50px; }
+        }
+
+        @media (max-width: 520px) {
+            .brand-copy small { display: none; }
+            .brand-mark { width: 42px; height: 42px; }
+            .hero h1 { font-size: clamp(3.65rem, 20vw, 5rem); }
+            .hero::after { opacity: 0.5; }
+            .facts { grid-template-columns: 1fr; }
+            .fact { display: flex; align-items: baseline; gap: 12px; }
+            .story-visual { min-height: 390px; }
+            .offer-grid { grid-template-rows: repeat(3, 370px); }
+            .offer-copy { padding: 24px; }
+            .contact-panel { padding: 30px 25px; border-radius: 110px 110px 10px 10px; }
+            .footer-row { align-items: flex-start; flex-direction: column; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav shell" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Flappy Beak home">
+                <img class="brand-mark" src="/images/Flappy_IoT.png" alt="Flappy Beak logo">
+                <span class="brand-copy"><strong>Flappy Beak</strong><small>JM Casabar Mini Farm</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+                <svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="#story">Our Farm</a>
+                <a href="#offerings">What We Raise</a>
+                <a href="#contact">Contact</a>
+                <a class="nav-cta" href="tel:+639294833413">Call the Farm</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content shell">
+                <div class="hero-grid">
+                    <div>
+                        <p class="eyebrow">Raised with purpose in Oriental Mindoro</p>
+                        <h1>From our farm, <em>with care.</em></h1>
+                        <p class="hero-lead">Farm-raised Pekin ducks, fresh egg products, specialty fruit wines, and attentive incubation services from JM Casabar Mini Farm.</p>
+                        <div class="hero-actions">
+                            <a class="button button-primary" href="#offerings">Explore the farm</a>
+                            <a class="button button-ghost" href="mailto:jmcasabar@gmail.com">Send an inquiry</a>
+                        </div>
+                    </div>
+                    <p class="hero-note"><strong>Rooted locally</strong>Serving families and growers from Brgy. Maroyroy, Macatoc, Oriental Mindoro.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Pekin duck</span><span>Fresh eggs</span><span>Fruit wines</span><span>Incubation care</span><span>Farm direct</span>
+                <span>Pekin duck</span><span>Fresh eggs</span><span>Fruit wines</span><span>Incubation care</span><span>Farm direct</span>
+            </div>
+        </div>
+
+        <section class="story" id="story">
+            <div class="story-grid shell">
+                <div class="story-visual reveal">
+                    <img class="story-main" src="/images/world-based.jpg" alt="A Pekin duck raised at JM Casabar Mini Farm" loading="lazy">
+                    <img class="story-detail" src="/images/pekin-white-egg.jpg" alt="Fresh farm eggs" loading="lazy">
+                </div>
+                <div class="story-copy reveal">
+                    <p class="eyebrow">The Flappy Beak story</p>
+                    <h2>A small farm with a careful eye on every flock.</h2>
+                    <p class="intro">Flappy Beak brings the daily work of the farm closer to the people who value where their food comes from.</p>
+                    <p>Our focus is straightforward: attentive animal care, dependable farm products, practical incubation support, and honest connections with customers in our community.</p>
+                    <div class="facts">
+                        <div class="fact"><strong>Farm</strong><span>Raised locally</span></div>
+                        <div class="fact"><strong>Pekin</strong><span>Duck specialty</span></div>
+                        <div class="fact"><strong>Direct</strong><span>Personal service</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="offerings" id="offerings">
+            <div class="shell">
+                <div class="offerings-head reveal">
+                    <div><p class="eyebrow">From the farm</p><h2>Raised, made, and tended close to home.</h2></div>
+                    <p>Availability changes with the season and the flock. Contact the farm directly for current products, quantities, and service schedules.</p>
+                </div>
+                <div class="offer-grid">
+                    <article class="offer-card reveal">
+                        <img src="/images/Female_Pekin_Duck.jpg" alt="White Pekin duck" loading="lazy">
+                        <div class="offer-copy"><span>Farm raised</span><h3>Pekin Duck</h3><p>Ducks, ducklings, eggs, and selected meat products raised with close daily care.</p></div>
+                    </article>
+                    <article class="offer-card reveal">
+                        <img src="/images/banana-wine.jpg" alt="Locally made fruit wine" loading="lazy">
+                        <div class="offer-copy"><span>Small batch</span><h3>Fruit Wines</h3><p>Distinctive local flavors crafted for celebrations and sharing.</p></div>
+                    </article>
+                    <article class="offer-card reveal">
+                        <img src="/images/pekin-white-egg.jpg" alt="Pekin duck eggs" loading="lazy">
+                        <div class="offer-copy"><span>Monitored care</span><h3>Incubation</h3><p>Hands-on support for temperature, humidity, and hatch monitoring.</p></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="contact-grid shell">
+                <div class="contact-copy reveal">
+                    <p class="eyebrow">Talk with the farm</p>
+                    <h2>Ask what is available today.</h2>
+                    <p>Product availability and incubation capacity can change. Call or email JM Casabar Mini Farm for the latest details and arrangements.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="tel:+639294833413">Call +63 9294 833 413</a>
+                    </div>
+                </div>
+                <aside class="contact-panel reveal" aria-label="Farm contact details">
+                    <div class="contact-item"><span>Phone</span><a href="tel:+639294833413">+63 9294 833 413</a></div>
+                    <div class="contact-item"><span>Email</span><a href="mailto:jmcasabar@gmail.com">jmcasabar@gmail.com</a></div>
+                    <div class="contact-item"><span>Farm address</span><p>Brgy. Maroyroy, Macatoc<br>Oriental Mindoro, Philippines</p></div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-row shell">
+            <span>&copy; <span id="year"></span> Flappy Beak · JM Casabar Mini Farm</span>
+            <a href="#home">Back to the top</a>
+        </div>
+    </footer>
+
+    <script>
+        const menuButton = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuButton.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.addEventListener('click', (event) => {
+            if (event.target.closest('a')) {
+                navLinks.classList.remove('open');
+                menuButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealItems = document.querySelectorAll('.reveal');
+
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            revealItems.forEach((item) => item.classList.add('visible'));
+        } else {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealItems.forEach((item) => observer.observe(item));
+        }
+    </script>
+</body>
+</html>
