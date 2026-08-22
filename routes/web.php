@@ -159,6 +159,12 @@ Route::middleware('admin.session')->group(function(){
     //contact table
     Route::get("contactforlist", [ControllerName::class, "index"])->name("contactforlist");
     Route::get("contactforlist/customers", [ControllerName::class, "customerAccounts"])->name("contactforlist.customers");
+    Route::get("contactforlist/customers/trash", [ControllerName::class, "customerAccountsTrashed"])->name("contactforlist.customers.trash");
+    Route::post("contactforlist/customers/{id}/ban", [ControllerName::class, "customerBan"])->name("contactforlist.customers.ban");
+    Route::post("contactforlist/customers/{id}/unban", [ControllerName::class, "customerUnban"])->name("contactforlist.customers.unban");
+    Route::delete("contactforlist/customers/{id}", [ControllerName::class, "customerSoftDelete"])->name("contactforlist.customers.delete");
+    Route::post("contactforlist/customers/{id}/restore", [ControllerName::class, "customerRestore"])->name("contactforlist.customers.restore");
+    Route::delete("contactforlist/customers/{id}/force-delete", [ControllerName::class, "customerForceDelete"])->name("contactforlist.customers.force-delete");
     Route::post("contactforlist/reply", [ControllerName::class, "sendReply"])->name("contactforlist.reply");
 
     //personal

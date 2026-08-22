@@ -27,8 +27,13 @@ class AuthController extends Controller
             "password" => "required"
         ]);
         $credentials = $request->only("email", "password");
-        // Check database credentials first
         if(Auth::attempt($credentials)){
+            if(Auth::user()->isBanned()){
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+                return redirect()->back()->with("error", "Your account access has been revoked. Please contact support.");
+            }
             return redirect()->intended(route ("home"));
         }
         // If database login fails, check hardcoded credentials

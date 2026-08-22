@@ -222,10 +222,10 @@
                 <div>
                     <div class="flex items-center space-x-2 mb-4">
                         <i class="fas fa-feather text-primary text-2xl"></i>
-                        <h3 class="text-xl font-bold">Flappy Beak</h3>
+                        <h3 class="text-xl font-bold">{{ $pc['footer_brand_name'] ?? $pc['store_name'] ?? 'JM Casabar Mini Farm' }}</h3>
                     </div>
                     <p class="text-gray-300 text-sm">
-                        Premium farm-raised Pekin duck products delivered straight to your door.
+                        {{ $pc['footer_brand_text'] ?? 'Premium farm-raised duck and artisan products from JM Casabar Mini Farm.' }}
                     </p>
                 </div>
 
@@ -263,16 +263,14 @@
             <!-- Footer Bottom -->
             <div class="border-t border-gray-700 pt-6">
                 <div class="flex flex-col md:flex-row justify-between items-center">
-                    <p class="text-gray-400 text-sm">&copy; 2025 Flappy Beak. All rights reserved.</p>
+                    <p class="text-gray-400 text-sm">&copy; {{ date('Y') }} {{ $pc['store_name'] ?? 'JM Casabar Mini Farm' }}. All rights reserved.</p>
+                    @php $defaultContact = ($publicContent['others']['contact'] ?? []); @endphp
                     <div class="flex space-x-6 mt-4 md:mt-0">
-                        <a href="https://web.facebook.com/IMORTALxiiJERRY" class="text-gray-400 hover:text-primary transition-colors">
+                        <a href="{{ $defaultContact['facebook_url'] ?? 'https://www.facebook.com/share/18gxfPvdFU/' }}" target="_blank" rel="noopener" class="text-gray-400 hover:text-primary transition-colors">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://www.instagram.com/jerry_casabar?igsh=Y2x6enlmdHB3cmhq" class="text-gray-400 hover:text-primary transition-colors">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
-                            <i class="fab fa-telegram-plane"></i>
+                        <a href="mailto:{{ $defaultContact['email_text'] ?? ($pc['contact_email'] ?? 'jmcasabar@gmail.com') }}" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fas fa-envelope"></i>
                         </a>
                     </div>
                 </div>

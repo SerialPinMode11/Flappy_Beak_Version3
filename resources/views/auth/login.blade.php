@@ -1,6 +1,6 @@
 @extends('layouts.public-site')
 
-@section('title', 'Sign in — JM Casabar Mini Farm')
+@section('title', 'Sign in — ' . ($publicContent['store_name'] ?? 'JM Casabar Mini Farm'))
 
 @section('auth_full_page', true)
 

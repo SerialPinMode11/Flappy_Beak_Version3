@@ -27,7 +27,7 @@ class ControllerName extends Controller
         $nameSort = strtolower((string) request('name_sort', ''));
 
         $customersQuery = User::query()
-            ->select(['id', 'name', 'email', 'phone', 'city', 'created_at', 'email_verified_at']);
+            ->select(['id', 'name', 'email', 'phone', 'city', 'created_at', 'email_verified_at', 'banned_at']);
 
         if ($search !== '') {
             $customersQuery->where(function ($query) use ($search) {
@@ -161,16 +161,73 @@ HTML;
         }
     }
 
+    public function customerAccountsTrashed()
+    {
+        $search = trim((string) request('q', ''));
+
+        $customersQuery = User::onlyTrashed()
+            ->select(['id', 'name', 'email', 'phone', 'city', 'created_at', 'deleted_at', 'banned_at']);
+
+        if ($search !== '') {
+            $customersQuery->where(function ($query) use ($search) {
+                $query->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%');
+            });
+        }
+
+        $customers = $customersQuery->orderBy('deleted_at', 'desc')->paginate(12)->withQueryString();
+
+        return view('admin.contacts.customers-trash', compact('customers'));
+    }
+
+    public function customerBan($id)
+    {
+        $user = User::findOrFail($id);
+        $user->update(['banned_at' => now()]);
+
+        return redirect()->back()->with('success', 'Account access revoked for ' . $user->name);
+    }
+
+    public function customerUnban($id)
+    {
+        $user = User::findOrFail($id);
+        $user->update(['banned_at' => null]);
+
+        return redirect()->back()->with('success', 'Account access granted for ' . $user->name);
+    }
+
+    public function customerSoftDelete($id)
+    {
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        return redirect()->back()->with('success', 'Account for ' . $user->name . ' moved to trash');
+    }
+
+    public function customerRestore($id)
+    {
+        $user = User::onlyTrashed()->findOrFail($id);
+        $user->restore();
+
+        return redirect()->route('contactforlist.customers')->with('success', 'Account for ' . $user->name . ' has been restored');
+    }
+
+    public function customerForceDelete($id)
+    {
+        $user = User::onlyTrashed()->findOrFail($id);
+        $name = $user->name;
+        $user->forceDelete();
+
+        return redirect()->route('contactforlist.customers.trash')->with('success', 'Account for ' . $name . ' permanently deleted');
+    }
+
     private function sanitizeReplyBody(string $messageBody): string
     {
-        // Keep common rich text formatting from Quill while stripping unsafe tags.
         $allowedTags = '<p><br><strong><b><em><i><u><s><ul><ol><li><blockquote><pre><code><a><h1><h2><h3><h4><h5><h6><span><div>';
         $body = strip_tags($messageBody, $allowedTags);
 
-        // Remove javascript: links for safety.
         $body = preg_replace('/href\s*=\s*([\'"])\s*javascript:[^\'"]*\1/i', 'href="#"', $body) ?? $body;
 
-        // Ensure empty content does not break layout.
         if (!Str::of(strip_tags($body))->trim()->isNotEmpty()) {
             return '<p style="margin:0;">(No message content provided)</p>';
         }

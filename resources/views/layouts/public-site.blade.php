@@ -37,6 +37,11 @@
     @php
         $pc = $pcLayout;
         $storeName = $storeNameLayout;
+        $toAsset = function ($path, $fallback = 'images/fav-icon.png') {
+            $value = $path ?: $fallback;
+            return str_starts_with((string) $value, 'public-page/') ? asset('storage/' . $value) : asset($value);
+        };
+        $storeLogo = $toAsset($pc['store_logo'] ?? null, 'images/fav-icon.png');
     @endphp
 
     @sectionMissing('auth_full_page')
@@ -46,7 +51,8 @@
                 <button type="button" id="public-menu-btn" class="p-2 -ml-2 rounded-lg text-forest hover:bg-cream shrink-0" aria-label="Open menu">
                     <i class="fas fa-bars text-xl"></i>
                 </button>
-                <a href="{{ url('/') }}" class="font-serif text-base sm:text-lg font-semibold text-forest text-center truncate min-w-0 flex-1 px-2">
+                <a href="{{ url('/') }}" class="inline-flex items-center gap-2 font-serif text-base sm:text-lg font-semibold text-forest text-center truncate min-w-0 flex-1 px-2">
+                    <img src="{{ $storeLogo }}" alt="{{ $storeName }}" class="w-7 h-7 object-contain shrink-0">
                     {{ $storeName }}
                 </a>
                 <div class="flex items-center gap-1 sm:gap-2 shrink-0">
@@ -84,7 +90,8 @@
 
             <div class="hidden lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-6 lg:h-[4.25rem]">
                 <div class="flex items-center justify-start min-w-0">
-                    <a href="{{ auth()->check() ? route('home') : url('/') }}" class="font-serif text-xl font-semibold text-forest tracking-tight truncate">
+                    <a href="{{ auth()->check() ? route('home') : url('/') }}" class="inline-flex items-center gap-2.5 font-serif text-xl font-semibold text-forest tracking-tight truncate">
+                        <img src="{{ $storeLogo }}" alt="{{ $storeName }}" class="w-8 h-8 object-contain shrink-0">
                         {{ $storeName }}
                     </a>
                 </div>
@@ -173,7 +180,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10 mb-10">
                 <div class="max-w-xs">
-                    <p class="font-serif text-xl text-gold-pale font-semibold mb-2">{{ $storeName }}</p>
+                    <p class="font-serif text-xl text-gold-pale font-semibold mb-2">{{ $pc['footer_brand_name'] ?? $storeName }}</p>
                     <p class="text-sm text-white/70 leading-relaxed">
                         {{ $pc['footer_brand_text'] ?? 'Premium farm-raised duck and artisan products from JM Casabar Mini Farm.' }}
                     </p>
@@ -187,10 +194,10 @@
             </div>
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10">
                 <p class="text-xs text-white/50">© {{ date('Y') }} {{ $storeName }}. All rights reserved.</p>
+                @php $contactInfo = ($publicContent['others']['contact'] ?? []); @endphp
                 <div class="flex gap-4 text-white/60">
-                    <a href="https://web.facebook.com/IMORTALxiiJERRY" target="_blank" rel="noopener" class="hover:text-gold-pale" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/jerry_casabar" target="_blank" rel="noopener" class="hover:text-gold-pale" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="mailto:jmcasabar@gmail.com" class="hover:text-gold-pale" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="{{ $contactInfo['facebook_url'] ?? 'https://www.facebook.com/share/18gxfPvdFU/' }}" target="_blank" rel="noopener" class="hover:text-gold-pale" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="mailto:{{ $contactInfo['email_text'] ?? ($pc['contact_email'] ?? 'jmcasabar@gmail.com') }}" class="hover:text-gold-pale" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
         </div>

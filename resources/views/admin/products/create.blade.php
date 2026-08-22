@@ -53,7 +53,7 @@
                             </div>
                             <div class="flex-1">
                                 <input type="file" id="product_image" name="product_image" 
-                                    class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-dark"
+                                    class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 file:cursor-pointer"
                                     onchange="previewImage(this)">
                                 <p class="mt-1 text-xs text-gray-500">PNG, JPG or JPEG (max. 2MB)</p>
                             </div>
